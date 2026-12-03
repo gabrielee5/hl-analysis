@@ -11,9 +11,9 @@ from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .aggregate import FlowBucket, combine
+from .aggregate import FlowBucket
 from .config import INTERVAL_MS
-from .regime import explain, features, label
+from .regime import explain_range
 
 
 def _range(start: int | None, end: int | None, default_hours: float = 6) -> tuple[int, int]:
@@ -42,6 +42,7 @@ def create_app(state: Any) -> FastAPI:
             "coins": state.cfg.coins,
             "intervals": state.cfg.aggregation.intervals,
             "ui": state.cfg.ui.model_dump(),
+            "regime": state.cfg.regime.model_dump(),
             "data_end_ms": {c: data_end(c) for c in state.cfg.coins} if state.mode == "replay" else None,
             "storage": state.storage.counts(),
             "pipeline": dict(state.pipeline.stats),
@@ -85,20 +86,21 @@ def create_app(state: Any) -> FastAPI:
         return state.storage.funding_series(coin, s, e)
 
     @app.get("/api/explain")
-    def explain_range(coin: str, start: int, end: int) -> dict:
-        """'Why did price move?' for an arbitrary range, from stored 1m buckets."""
-        rows = state.storage.aggregates(coin, "1m", start // 60_000 * 60_000, end)
-        if not rows:
-            return {"text": "No data in this range.", "regime": None}
-        bs = [FlowBucket.from_metrics(r["metrics"]) for r in rows]
-        b = combine(bs, "range", bs[0].start_ms)
-        prev = state.storage.aggregates(coin, "1m", bs[0].start_ms - 60_000, bs[0].start_ms)
-        prev_close = prev[0]["metrics"]["px_close"] if prev else None
-        lab, reasons = label(b, [], state.cfg.regime, prev_close)
-        f = features(b, [], state.cfg.regime, prev_close)
-        f["low_confidence"] = reasons["low_confidence"]
-        text = explain(b, f, lab, duration_ms=(bs[-1].start_ms + 60_000 - bs[0].start_ms))
-        return {"regime": lab, "text": text, "reasons": reasons, "metrics": b.to_metrics()}
+    def explain_endpoint(coin: str, start: int, end: int) -> dict:
+        """'Why did price move?' for [start, end), from stored 1m buckets."""
+        s0 = start // 60_000 * 60_000
+        rows = state.storage.aggregates(coin, "1m", s0, end)
+        lb = state.cfg.regime.swing_lookback_buckets
+        hist = [FlowBucket.from_metrics(r["metrics"]) for r in state.storage.aggregates(coin, "1m", s0 - lb * 60_000, s0)]
+        prev_close = hist[-1].px_close if hist and hist[-1].start_ms == s0 - 60_000 else None
+        return explain_range([FlowBucket.from_metrics(r["metrics"]) for r in rows], state.cfg.regime, prev_close, hist)
+
+    @app.get("/api/tape")
+    def tape(coin: str, start: int | None = None, end: int | None = None, min_usd: float = 0,
+             types: str | None = None, limit: int = Query(300, le=5000)) -> list[dict]:
+        s, e = _range(start, end or data_end(coin), 24)
+        tl = [t for t in types.split(",") if t] if types else None
+        return state.storage.tape(coin, s, e, min_usd, tl, limit)
 
     @app.websocket("/ws")
     async def ws(sock: WebSocket) -> None:

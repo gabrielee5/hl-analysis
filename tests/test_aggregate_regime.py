@@ -244,3 +244,30 @@ def test_concurrent_reads_from_threads():
 
     with ThreadPoolExecutor(8) as ex:
         assert set(ex.map(read, range(64))) == {1000}
+
+
+def test_explain_range_breakdown_matches_text():
+    from hlflow.regime import explain_range
+
+    b1 = bucket([ev("B", 3000, EventType.LIQUIDATION, ts=T0 + 1), ev("B", 1000, EventType.STOP_LOSS, ts=T0 + 2),
+                 ev("B", 1000, EventType.OPEN, ts=T0 + 3)], 1000, 980, 100, 101)
+    b2 = build_bucket("BTC", "1m", T0 + 60_000, [ev("B", 1000, EventType.CLOSE, px=102, ts=T0 + 60_001)], ctx(980), ctx(960))
+    r = explain_range([b2, b1], CFG)
+    assert r["regime"] == "SHORT_SQUEEZE" and r["direction"] == "up"
+    bd = r["breakdown"]
+    assert bd["liq"] == 3000 and bd["stop"] == 1000 and bd["open"] == 1000 and bd["close"] == pytest.approx(1000)
+    assert r["classified_usd"] == pytest.approx(6000)
+    assert r["reasons"]["forced_share"] == pytest.approx(4000 / 6000)
+    assert "67% of aggressive buying was forced" in r["text"] and "in 2m" in r["text"]
+
+
+def test_tape_groups_fills_of_one_order():
+    st = Storage(":memory:")
+    st.upsert_events([ev("A", 100, EventType.LIQUIDATION, tid=1, ts=T0, addr="0xl"),
+                      ev("A", 300, EventType.LIQUIDATION, tid=2, ts=T0, addr="0xl"),
+                      ev("B", 50, EventType.OPEN, tid=3, ts=T0 + 5, addr="0xo"),
+                      ev("B", 999, EventType.UNCLASSIFIED, tid=4, ts=T0 + 6, enriched=False)])
+    rows = st.tape("BTC", 0, 1 << 62)
+    assert [(r["kind"], r["usd"], r["n"]) for r in rows] == [("OPEN", 50, 1), ("LIQUIDATION", 400, 2)]
+    assert [r["kind"] for r in st.tape("BTC", 0, 1 << 62, min_usd=60)] == ["LIQUIDATION"]
+    assert st.tape("BTC", 0, 1 << 62, types=["OPEN"])[0]["kind"] == "OPEN"

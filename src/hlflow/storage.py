@@ -199,6 +199,29 @@ class Storage:
         names = [d[0] for d in cur.description]
         return [dict(zip(names, r, strict=True)) for r in cur.fetchall()][::-1]
 
+    TAPE_TYPES = ("LIQUIDATION", "STOP_LOSS", "TAKE_PROFIT", "OPEN", "CLOSE", "FLIP", "ADL")
+
+    def tape(self, coin: str, start_ms: int, end_ms: int, min_usd: float = 0, types: list[str] | None = None,
+             limit: int = 300) -> list[dict]:
+        """Classified aggressive events for the tape, one row per taker order
+        (fills of one address at one millisecond are grouped)."""
+        tl = [t for t in (types or self.TAPE_TYPES) if t in self.TAPE_TYPES] or list(self.TAPE_TYPES)
+        q = f"""
+            SELECT ts, event_type AS kind, side, address, liq_method, any_value(order_type) AS order_type,
+                   sum(notional_usd) AS usd, sum(px * sz) / sum(sz) AS px, min(px) AS px_min, max(px) AS px_max,
+                   count(*) AS n, max(trigger_px) AS trigger_px, max(mark_px) AS mark_px,
+                   any_value(counterparty) AS counterparty, sum(closed_pnl) AS closed_pnl
+            FROM events
+            WHERE coin = ? AND ts >= ? AND ts < ? AND is_aggressor AND enriched
+              AND event_type IN ({", ".join("?" for _ in tl)})
+            GROUP BY ts, event_type, side, address, liq_method
+            HAVING sum(notional_usd) >= ?
+            ORDER BY ts DESC LIMIT ?
+        """
+        cur = self._rc().execute(q, (coin, start_ms, end_ms, *tl, min_usd, limit))
+        names = [d[0] for d in cur.description]
+        return [dict(zip(names, r, strict=True)) for r in cur.fetchall()]
+
     def ctx_window(self, coin: str, start_ms: int, end_ms: int) -> tuple[AssetCtx | None, AssetCtx | None, list[float]]:
         """(sample at or before start, last sample before end, premiums inside)."""
         cols = "ts, coin, open_interest, oi_usd, funding, mark_px, oracle_px, mid_px, premium"

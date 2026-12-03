@@ -10,20 +10,23 @@
       <div class="brand">HL Flow</div>
       <label class="ctl">Coin <select id="coin"></select></label>
       <div class="seg" id="tf" role="radiogroup" aria-label="Timeframe"></div>
-      <div class="toggles" aria-label="Markers">
+      <div class="group" aria-label="Markers">
+        <span class="glabel">Markers</span>
         <label class="chip" title="Liquidations: circles sized by notional"><input type="checkbox" data-kind="LIQUIDATION" checked /> Liqs</label>
         <label class="chip" title="Triggered stop-losses: triangles"><input type="checkbox" data-kind="STOP_LOSS" checked /> Stops</label>
         <label class="chip" title="Triggered take-profits: diamonds"><input type="checkbox" data-kind="TAKE_PROFIT" checked /> TPs</label>
         <label class="chip" title="Aggressive opens at or above the size threshold: arrows">
           <input type="checkbox" data-kind="LARGE_OPEN" checked /> Opens ≥
-          <select id="openMin">
+          <select id="openMin" aria-label="Minimum open size">
             <option value="100000">$100k</option>
             <option value="250000" selected>$250k</option>
             <option value="500000">$500k</option>
             <option value="1000000">$1M</option>
           </select>
         </label>
+        <label class="chip" title="Shade each bar by its regime label"><input type="checkbox" id="shadeToggle" checked /> Regimes</label>
       </div>
+      <div class="group" id="paneToggles" aria-label="Panes"><span class="glabel">Panes</span></div>
       <div class="spacer"></div>
       <div id="source" class="badge" title=""></div>
       <button id="theme" class="btn" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
@@ -31,17 +34,41 @@
     <main>
       <section class="charts">
         <div id="chart"></div>
-        <div id="paneLabels">
-          <div class="paneLabel" id="lblPrice">Price · markers</div>
-          <div class="paneLabel" id="lblFlow">Taker flow per bar · buys above, sells below</div>
-        </div>
+        <div id="paneLabels"></div>
         <div id="tooltip" role="tooltip" hidden></div>
         <div id="empty" hidden></div>
       </section>
       <aside class="side">
-        <h2>Legend</h2>
-        <div class="legend" id="legend"></div>
-        <p class="note" id="coverageNote"></p>
+        <section class="card">
+          <div class="card-h">
+            <h2>Why did price move?</h2>
+            <div class="seg small" id="whyRange" role="radiogroup" aria-label="Explain range">
+              <button role="radio" data-min="15" aria-checked="true">15m</button>
+              <button role="radio" data-min="60" aria-checked="false">1h</button>
+              <button role="radio" data-min="240" aria-checked="false">4h</button>
+            </div>
+          </div>
+          <div id="why"></div>
+          <p class="hint">Click a bar to explain it. Shift-click a second bar to explain the range. Esc returns to the latest bars.</p>
+        </section>
+        <section class="card grow">
+          <div class="card-h">
+            <h2>Event tape</h2>
+            <select id="tapeMin" aria-label="Minimum size">
+              <option value="25000">≥ $25k</option>
+              <option value="100000" selected>≥ $100k</option>
+              <option value="250000">≥ $250k</option>
+              <option value="1000000">≥ $1M</option>
+            </select>
+          </div>
+          <div class="tape-filters" id="tapeFilters"></div>
+          <ul id="tape" class="tape"></ul>
+        </section>
+        <details class="card" id="legendBox">
+          <summary><h2>Legend</h2></summary>
+          <div class="legend" id="legend"></div>
+          <p class="note" id="coverageNote"></p>
+        </details>
       </aside>
     </main>
     <script type="module" src="/src/main.ts"></script>

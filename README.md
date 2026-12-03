@@ -6,7 +6,7 @@ liquidations** or **triggered stop-losses**, and plots these events on the price
 chart. The goal: tell a squeeze or cascade (mechanical) from a move with
 foundations (new positioning).
 
-Hyperliquid only. Status: work in progress (milestones 1–3 of 5 done).
+Hyperliquid only. Status: milestones 1–4 of 5 done; see [Future work](#future-work).
 
 ## Quick start
 
@@ -52,9 +52,19 @@ backend starts; public trade gaps (reconnects) cannot be backfilled.
 - **Flow pane.** Taker volume per bar, buys above zero and sells below, stacked
   opens → closes → take-profits → stops → liquidations → unclassified. Large
   stop and liquidation segments in the move's direction mean a mechanical move.
-- **Regime labels** (API now, chart shading in milestone 4): `SHORT_SQUEEZE`,
-  `LONG_CASCADE`, `STOP_RUN`, `NEW_LONGS`, `NEW_SHORTS`, `MIXED`, `QUIET`, each
-  stored with the numbers behind it. Thresholds are in `config.yaml`.
+- **Regime shading.** Each bar is labelled `SHORT_SQUEEZE`, `LONG_CASCADE`,
+  `STOP_RUN`, `NEW_LONGS`, `NEW_SHORTS`, `MIXED` or `QUIET`, stored with the
+  numbers behind it. Labelled bars are shaded; fainter shading means low
+  confidence (little volume classified). Thresholds are in `config.yaml`.
+- **Lower panes** (toggle in the header): open interest, ΔOI per bar, funding
+  (8h-equivalent) with the mark premium, and CVD. Organic CVD leaves out
+  liquidations and stops; when it diverges from total CVD, forced flow is
+  driving the move.
+- **Why did price move?** Click a bar (shift-click a second one for a range)
+  or use 15m/1h/4h. The box shows the label, the share of aggressive volume by
+  type, ΔOI and the rule checks behind the label.
+- **Event tape.** Classified events, filterable by type and size. Click a row
+  to explain its bar; the address links to the Hyperliquid explorer.
 
 ## Layout
 
@@ -65,3 +75,12 @@ docs/API_NOTES.md  verified Hyperliquid API behaviour, with real payloads
 fixtures/        recorded payloads for tests and offline replay
 tests/           classifier, aggregator, regime, storage and replay tests
 ```
+
+## Future work
+
+- **Resting-stop heatmap** (milestone 5): where untriggered stop and
+  take-profit orders sit. Needs a market-wide feed of resting trigger orders,
+  which the public API does not provide. Options: QuickNode
+  (`StreamTpslUpdates`, paid) or a self-hosted node (`node_order_statuses`).
+- **Provider and node sources** for full coverage (every fill classified).
+- Polish and a fuller README.

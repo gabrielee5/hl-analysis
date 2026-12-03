@@ -176,3 +176,44 @@ def explain(b: FlowBucket, f: dict[str, Any], lab: str, duration_ms: int | None 
     if f.get("low_confidence"):
         s += f" (low confidence: {_pct(f['coverage'], False)} of taker volume classified)"
     return s
+
+
+def breakdown(b: FlowBucket, up: bool) -> dict[str, float]:
+    """Aggressive volume in the move direction, by event type (USD)."""
+    v = b.vol
+    if up:
+        return {"open": v["open_long"], "close": v["close_short"], "tp": v["tp_short"], "stop": v["stop_short"],
+                "liq": v["liq_short"], "unclassified": v["unclassified_buy"] + v["other_buy"]}
+    return {"open": v["open_short"], "close": v["close_long"], "tp": v["tp_long"], "stop": v["stop_long"],
+            "liq": v["liq_long"], "unclassified": v["unclassified_sell"] + v["other_sell"]}
+
+
+def explain_range(buckets: list[FlowBucket], cfg: RegimeCfg, prev_close: float | None = None,
+                  history: list[FlowBucket] | None = None) -> dict[str, Any]:
+    """'Why did price move?' for consecutive 1m buckets. The panel's numbers and
+    its sentence come from the same features, so they always agree."""
+    from .aggregate import combine
+
+    if not buckets:
+        return {"regime": None, "text": "No flow data in this range.", "reasons": {}, "breakdown": {}}
+    bs = sorted(buckets, key=lambda x: x.start_ms)
+    b = combine(bs, "range", bs[0].start_ms)
+    lab, f = label(b, history or [], cfg, prev_close)
+    dur = bs[-1].start_ms + 60_000 - bs[0].start_ms
+    f["text"] = explain(b, f, lab, duration_ms=dur)
+    bd = breakdown(b, f["up"])
+    classified = sum(v for k, v in bd.items() if k != "unclassified")
+    return {
+        "regime": lab,
+        "plain": PLAIN[lab],
+        "text": f["text"],
+        "reasons": f,
+        "start_ms": bs[0].start_ms,
+        "end_ms": bs[-1].start_ms + 60_000,
+        "direction": "up" if f["up"] else "down",
+        "breakdown": bd,
+        "classified_usd": classified,
+        "direction_usd": b.aggr_buy_usd if f["up"] else b.aggr_sell_usd,
+        "opposite_usd": b.aggr_sell_usd if f["up"] else b.aggr_buy_usd,
+        "metrics": b.to_metrics(),
+    }
