@@ -1,0 +1,597 @@
+[
+ {
+  "trade": {
+   "coin": "ETH",
+   "side": "A",
+   "px": "1531.0",
+   "sz": "200.0",
+   "time": 1796304462458,
+   "hash": "0x916216faf78985fb92db044a2664620206a600e0928ca4cd352ac24db68d5fe6",
+   "tid": 375418061460899,
+   "users": [
+    "0x0dd5db9c3748486e747c6a123727f472668cf6ee",
+    "0x180906a0ef400e4747eac35d4e02ffa18979e328"
+   ]
+  },
+  "taker_fill": {
+   "coin": "ETH",
+   "px": "1531.0",
+   "sz": "200.0",
+   "side": "A",
+   "time": 1796304462458,
+   "startPosition": "-151.6353",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0x916216faf78985fb92db044a2664620206a600e0928ca4cd352ac24db68d5fe6",
+   "oid": 623319111429,
+   "crossed": true,
+   "fee": "162.8984",
+   "builderFee": "30.62",
+   "tid": 375418061460899,
+   "cloid": "0xbb155919e3adde9cccaaee4f6cd5210d",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "ETH",
+   "px": "1531.0",
+   "sz": "200.0",
+   "side": "B",
+   "time": 1796304462458,
+   "startPosition": "-237.5687",
+   "dir": "Close Short",
+   "closedPnl": "-4204.0",
+   "hash": "0x916216faf78985fb92db044a2664620206a600e0928ca4cd352ac24db68d5fe6",
+   "oid": 623319080618,
+   "crossed": false,
+   "fee": "-9.186",
+   "tid": 375418061460899,
+   "cloid": "0x00000000000105ac000013c8b7fa2668",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "A",
+   "px": "51970.0",
+   "sz": "5.34593",
+   "time": 1796304497231,
+   "hash": "0xd09380e1fef270b4d20d044a26664a0203ad00c799f58f86745c2c34bdf64a9f",
+   "tid": 777311992803815,
+   "users": [
+    "0x4d72e01986f1340f1804cfe836038726635a0484",
+    "0xd766f744a671bd6fc94203c6d625f0f486026ff0"
+   ]
+  },
+  "taker_fill": null,
+  "maker_fill": null,
+  "taker_crossed": null,
+  "maker_crossed": null
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "A",
+   "px": "52008.0",
+   "sz": "4.22963",
+   "time": 1796304470172,
+   "hash": "0xfdd112c235d94525ff4a044a2664d102066800a7d0dc63f8a199be14f4dd1f10",
+   "tid": 745895930673526,
+   "users": [
+    "0xf517639a8872e756ac98d3c65507d2ebc25cc032",
+    "0xcf3f419d08a5bdc2c6e5fbd9ad70904c5420f95f"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52008.0",
+   "sz": "4.22963",
+   "side": "A",
+   "time": 1796304470172,
+   "startPosition": "-318.69474",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0xfdd112c235d94525ff4a044a2664d102066800a7d0dc63f8a199be14f4dd1f10",
+   "oid": 623319256409,
+   "crossed": true,
+   "fee": "31.676341",
+   "tid": 745895930673526,
+   "cloid": "0x0000000000000000a3ddfbf863fbfcd8",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52008.0",
+   "sz": "4.22963",
+   "side": "B",
+   "time": 1796304470172,
+   "startPosition": "-115.3306",
+   "dir": "Close Short",
+   "closedPnl": "169.608163",
+   "hash": "0xfdd112c235d94525ff4a044a2664d102066800a7d0dc63f8a199be14f4dd1f10",
+   "oid": 623318667514,
+   "crossed": false,
+   "fee": "0.0",
+   "builderFee": "2.199745",
+   "tid": 745895930673526,
+   "cloid": "0xb1ff273eba1ce5e5b505aae884ede75f",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "B",
+   "px": "52112.0",
+   "sz": "3.83542",
+   "time": 1796304326082,
+   "hash": "0x26451190cb1a5c4427be044a265cb90209540076661d7b16ca0dbce38a1e362e",
+   "tid": 192136485788960,
+   "users": [
+    "0xd028fb852b5c25fb8badf89029721458010cee32",
+    "0x621c5551678189b9a6c94d929924c225ff1d63ab"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52112.0",
+   "sz": "3.83542",
+   "side": "B",
+   "time": 1796304326082,
+   "startPosition": "3.6957",
+   "dir": "Open Long",
+   "closedPnl": "0.0",
+   "hash": "0x26451190cb1a5c4427be044a265cb90209540076661d7b16ca0dbce38a1e362e",
+   "oid": 623316594812,
+   "crossed": true,
+   "fee": "69.954992",
+   "tid": 192136485788960,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52112.0",
+   "sz": "3.83542",
+   "side": "A",
+   "time": 1796304326082,
+   "startPosition": "-13.26415",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0x26451190cb1a5c4427be044a265cb90209540076661d7b16ca0dbce38a1e362e",
+   "oid": 623316575117,
+   "crossed": false,
+   "fee": "-5.996142",
+   "tid": 192136485788960,
+   "cloid": "0x00000000000005470176459986276118",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "A",
+   "px": "52092.0",
+   "sz": "3.47783",
+   "time": 1796304356360,
+   "hash": "0xf6d95b75ea3fbadef853044a265e76020aa5005b8532d9b19aa206c8a93394c9",
+   "tid": 60110404209148,
+   "users": [
+    "0x621c5551678189b9a6c94d929924c225ff1d63ab",
+    "0x230963164d9637a4c536270a06b4e3636d44a2d9"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52092.0",
+   "sz": "3.47783",
+   "side": "A",
+   "time": 1796304356360,
+   "startPosition": "-21.52217",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0xf6d95b75ea3fbadef853044a265e76020aa5005b8532d9b19aa206c8a93394c9",
+   "oid": 623317113649,
+   "crossed": true,
+   "fee": "61.59682",
+   "tid": 60110404209148,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52092.0",
+   "sz": "3.47783",
+   "side": "B",
+   "time": 1796304356360,
+   "startPosition": "-17.09957",
+   "dir": "Close Short",
+   "closedPnl": "262.923948",
+   "hash": "0xf6d95b75ea3fbadef853044a265e76020aa5005b8532d9b19aa206c8a93394c9",
+   "oid": 623317020012,
+   "crossed": false,
+   "fee": "-5.435013",
+   "tid": 60110404209148,
+   "cloid": "0x00000000000005470176459986281181",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "B",
+   "px": "52047.0",
+   "sz": "2.6942",
+   "time": 1796304443993,
+   "hash": "0x331fa7952c6b4ca83499044a266359020e11007ac76e6b7ad6e852e7eb6f2692",
+   "tid": 661958150309063,
+   "users": [
+    "0xd95edafbd89d0e1da829406ddd46cd631cb77e60",
+    "0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52047.0",
+   "sz": "2.6942",
+   "side": "B",
+   "time": 1796304443993,
+   "startPosition": "0.74183",
+   "dir": "Open Long",
+   "closedPnl": "0.0",
+   "hash": "0x331fa7952c6b4ca83499044a266359020e11007ac76e6b7ad6e852e7eb6f2692",
+   "oid": 623318825339,
+   "crossed": true,
+   "fee": "53.84641",
+   "tid": 661958150309063,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52047.0",
+   "sz": "2.6942",
+   "side": "A",
+   "time": 1796304443993,
+   "startPosition": "1.29357",
+   "dir": "Long > Short",
+   "closedPnl": "90.5499",
+   "hash": "0x331fa7952c6b4ca83499044a266359020e11007ac76e6b7ad6e852e7eb6f2692",
+   "oid": 623318813122,
+   "crossed": false,
+   "fee": "-2.8045",
+   "tid": 661958150309063,
+   "cloid": "0x008b96163ca201000000000000000000",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "ETH",
+   "side": "A",
+   "px": "1529.3",
+   "sz": "71.6215",
+   "time": 1796304341169,
+   "hash": "0xac8615cd7a6f1d56adff044a265d9702063b00b315623c28504ec1203962f741",
+   "tid": 302725226164300,
+   "users": [
+    "0xf71ab4e4172730ed096b832f37982942935c7215",
+    "0x0622a2198712c9527817493553dca548f42e8088"
+   ]
+  },
+  "taker_fill": {
+   "coin": "ETH",
+   "px": "1529.3",
+   "sz": "71.6215",
+   "side": "A",
+   "time": 1796304341169,
+   "startPosition": "-10206.2038",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0xac8615cd7a6f1d56adff044a265d9702063b00b315623c28504ec1203962f741",
+   "oid": 623316859952,
+   "crossed": true,
+   "fee": "15.772429",
+   "tid": 302725226164300,
+   "cloid": "0x0000000000000000943351034cc8fc8f",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "ETH",
+   "px": "1529.3",
+   "sz": "71.6215",
+   "side": "B",
+   "time": 1796304341169,
+   "startPosition": "-566.0991",
+   "dir": "Close Short",
+   "closedPnl": "199.823985",
+   "hash": "0xac8615cd7a6f1d56adff044a265d9702063b00b315623c28504ec1203962f741",
+   "oid": 623316836940,
+   "crossed": false,
+   "fee": "0.0",
+   "tid": 302725226164300,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "SOL",
+   "side": "A",
+   "px": "63.879",
+   "sz": "1571.85",
+   "time": 1796304364968,
+   "hash": "0xbddf38b858ac666cbf58044a265ee702072f009df3af853e61a7e40b17a04057",
+   "tid": 463978827130937,
+   "users": [
+    "0x621c5551678189b9a6c94d929924c225ff1d63ab",
+    "0x53d46373a2431cb7d79da4dfa4a2739cc53dd6d8"
+   ]
+  },
+  "taker_fill": {
+   "coin": "SOL",
+   "px": "63.879",
+   "sz": "1571.85",
+   "side": "A",
+   "time": 1796304364968,
+   "startPosition": "2920.78",
+   "dir": "Close Long",
+   "closedPnl": "-406.637595",
+   "hash": "0xbddf38b858ac666cbf58044a265ee702072f009df3af853e61a7e40b17a04057",
+   "oid": 623317291781,
+   "crossed": true,
+   "fee": "30.122461",
+   "tid": 463978827130937,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "SOL",
+   "px": "63.879",
+   "sz": "1571.85",
+   "side": "B",
+   "time": 1796304364968,
+   "startPosition": "-10555.77",
+   "dir": "Close Short",
+   "closedPnl": "35.995365",
+   "hash": "0xbddf38b858ac666cbf58044a265ee702072f009df3af853e61a7e40b17a04057",
+   "oid": 623317029616,
+   "crossed": false,
+   "fee": "-3.012246",
+   "tid": 463978827130937,
+   "cloid": "0x00000000000005470176467986281381",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "ETH",
+   "side": "B",
+   "px": "1529.8",
+   "sz": "64.9096",
+   "time": 1796304345752,
+   "hash": "0x463c679df3ff1d8647b6044a265dd902077200838ef23c58ea0512f0b2f2f770",
+   "tid": 427888445412756,
+   "users": [
+    "0xf633b4ee88c9a75d4bc9caaa3f50c7cf2a3cd01e",
+    "0xe90bf24e807df04f1513d50002d78bfc22ee84d9"
+   ]
+  },
+  "taker_fill": {
+   "coin": "ETH",
+   "px": "1529.8",
+   "sz": "64.9096",
+   "side": "B",
+   "time": 1796304345752,
+   "startPosition": "5.1064",
+   "dir": "Open Long",
+   "closedPnl": "0.0",
+   "hash": "0x463c679df3ff1d8647b6044a265dd902077200838ef23c58ea0512f0b2f2f770",
+   "oid": 623316942832,
+   "crossed": true,
+   "fee": "38.130703",
+   "tid": 427888445412756,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "ETH",
+   "px": "1529.8",
+   "sz": "64.9096",
+   "side": "A",
+   "time": 1796304345752,
+   "startPosition": "-3065.1457",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0x463c679df3ff1d8647b6044a265dd902077200838ef23c58ea0512f0b2f2f770",
+   "oid": 623316929748,
+   "crossed": false,
+   "fee": "-2.978961",
+   "tid": 427888445412756,
+   "cloid": "0x0000000000000000000001a22c4b1990",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "A",
+   "px": "52000.0",
+   "sz": "1.83689",
+   "time": 1796304412725,
+   "hash": "0xa950eb538d04212baaca044a266194020844003928073ffd4d1996a64c07fb16",
+   "tid": 851390613635810,
+   "users": [
+    "0xdaae2f73f171e1b0a22fdc1c7ef666b77aad5b3d",
+    "0x72d0b1f98fd9cdd4e46976edd86857b0266a62ea"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52000.0",
+   "sz": "1.83689",
+   "side": "A",
+   "time": 1796304412725,
+   "startPosition": "-32.62613",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0xa950eb538d04212baaca044a266194020844003928073ffd4d1996a64c07fb16",
+   "oid": 623318172103,
+   "crossed": true,
+   "fee": "13.754632",
+   "tid": 851390613635810,
+   "cloid": "0x0000000000000000c69a92a59d8fc40c",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52000.0",
+   "sz": "1.83689",
+   "side": "B",
+   "time": 1796304412725,
+   "startPosition": "2.16311",
+   "dir": "Open Long",
+   "closedPnl": "0.0",
+   "hash": "0xa950eb538d04212baaca044a266194020844003928073ffd4d1996a64c07fb16",
+   "oid": 623318153821,
+   "crossed": false,
+   "fee": "13.611354",
+   "tid": 851390613635810,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "A",
+   "px": "52093.0",
+   "sz": "1.47935",
+   "time": 1796304343389,
+   "hash": "0x8d1ce32ec947bfba8e96044a265db602047e0014644ade8c30e58e81884b99a5",
+   "tid": 1087085213610759,
+   "users": [
+    "0x706bb519b05b7dc01d048af9a5e29d1ef5d6d9e3",
+    "0x51a2814a7e6475a44487f48e4dd1825b17f6c343"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52093.0",
+   "sz": "1.47935",
+   "side": "A",
+   "time": 1796304343389,
+   "startPosition": "-2.30786",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0x8d1ce32ec947bfba8e96044a265db602047e0014644ade8c30e58e81884b99a5",
+   "oid": 623316903894,
+   "crossed": true,
+   "fee": "34.6787",
+   "tid": 1087085213610759,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52093.0",
+   "sz": "1.47935",
+   "side": "B",
+   "time": 1796304343389,
+   "startPosition": "-1.67889",
+   "dir": "Close Short",
+   "closedPnl": "23.817535",
+   "hash": "0x8d1ce32ec947bfba8e96044a265db602047e0014644ade8c30e58e81884b99a5",
+   "oid": 623316900175,
+   "crossed": false,
+   "fee": "-2.311913",
+   "tid": 1087085213610759,
+   "cloid": "0x0000000000000000000001a22e0338db",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ },
+ {
+  "trade": {
+   "coin": "BTC",
+   "side": "B",
+   "px": "52059.0",
+   "sz": "1.44438",
+   "time": 1796304421563,
+   "hash": "0x3095c957a7ebf70e320f044a26621202112c003d42ef15e0d45e74aa66efd0f8",
+   "tid": 851239882130925,
+   "users": [
+    "0x8e2a96d92938fda277418f7ebaed1f74a36d9c8d",
+    "0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2"
+   ]
+  },
+  "taker_fill": {
+   "coin": "BTC",
+   "px": "52059.0",
+   "sz": "1.44438",
+   "side": "B",
+   "time": 1796304421563,
+   "startPosition": "0.0",
+   "dir": "Open Long",
+   "closedPnl": "0.0",
+   "hash": "0x3095c957a7ebf70e320f044a26621202112c003d42ef15e0d45e74aa66efd0f8",
+   "oid": 623318335801,
+   "crossed": true,
+   "fee": "33.83684",
+   "tid": 851239882130925,
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "maker_fill": {
+   "coin": "BTC",
+   "px": "52059.0",
+   "sz": "1.44438",
+   "side": "A",
+   "time": 1796304421563,
+   "startPosition": "2.52968",
+   "dir": "Close Long",
+   "closedPnl": "133.749588",
+   "hash": "0x3095c957a7ebf70e320f044a26621202112c003d42ef15e0d45e74aa66efd0f8",
+   "oid": 623318249629,
+   "crossed": false,
+   "fee": "-1.503859",
+   "tid": 851239882130925,
+   "cloid": "0x00e22d163ca201000000000000000000",
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  "taker_crossed": true,
+  "maker_crossed": false
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "n_trades": 4694,
+ "takers_checked": 11,
+ "taker_rule_holds": 11,
+ "maker_rule_holds": 11,
+ "dir_values": {
+  "Open Short": 5183,
+  "Close Long": 5782,
+  "Close Short": 5063,
+  "Open Long": 5606,
+  "Long > Short": 19,
+  "Short > Long": 14,
+  "Buy": 168
+ },
+ "orderType_values": {
+  "Market": 2666,
+  "Limit": 7439,
+  "Stop Market": 2231,
+  "Take Profit Market": 100,
+  "Trailing Stop Market": 4
+ },
+ "triggerCondition_shapes": {
+  "N/A": 10105,
+  "Triggered": 94,
+  "Price below <px>": 1659,
+  "Price above <px>": 578,
+  "Activation immediate, retracement <px>, best <px>": 4
+ },
+ "status_values": {
+  "filled": 2040,
+  "open": 5958,
+  "canceled": 3352,
+  "triggered": 94,
+  "reduceOnlyCanceled": 569,
+  "iocCancelRejected": 366,
+  "badAloPxRejected": 39,
+  "perpMarginRejected": 13,
+  "marginCanceled": 4,
+  "minTradeNtlRejected": 3,
+  "siblingFilledCanceled": 2
+ },
+ "trigger_fill_joins": 738
+}

@@ -1,0 +1,60 @@
+# Hyperliquid Flow Dashboard configuration. Secrets go in .env, not here.
+
+source: public            # public | provider | node | replay
+coins: [BTC, ETH, SOL, HYPE]
+include_hip3: false       # coins like "xyz:XYZ100"
+include_spot: false       # coins like "@107"
+
+storage:
+  path: data/hlflow.duckdb
+
+backfill:
+  candle_hours: 24        # candleSnapshot on startup (max 5000 candles per call)
+  funding_hours: 72
+
+public:
+  # Enrich trades at or above this notional (USD) with userFillsByTime + orderStatus.
+  enrich_min_notional_usd: 25000
+  # Also enrich the maker side (doubles the cost per trade).
+  enrich_makers: false
+  max_queue: 5000
+  # Fraction of the 1200/min IP weight budget this app may use.
+  weight_budget_fraction: 0.8
+  # Known HLP liquidator accounts (enrichment priority only; see API_NOTES §1).
+  hlp_liquidators:
+    - "0xb0a55f13d22f66e6d495ac98113841b2326e9540"
+    - "0x2ed5c4484ea3ff8b57d5f2fb152a40d9f2b68308"
+    - "0x2e3d94f0562703b25c83308a05046ddaf9a8dd14"
+    - "0x5e177e5e39c0f4e421f5865a6d8beed8d921cb70"
+
+ws:
+  ping_interval_s: 20
+  stale_after_s: 30       # no message for this long -> reconnect
+  backoff_initial_s: 1
+  backoff_max_s: 60
+
+aggregation:
+  intervals: [1m, 5m, 15m, 1h]
+  recompute_window_min: 30   # enrichment lags; recompute recent buckets
+  recompute_every_s: 5
+
+regime:
+  quiet_max_abs_ret: 0.0005      # |return| below this and ...
+  quiet_min_aggr_usd: 250000     # ... aggressor volume below this => QUIET
+  oi_move_min_pct: 0.0005        # |ΔOI| at least 0.05% to count as rising/falling
+  forced_share_min: 0.35         # squeeze/cascade: forced share of aggressive volume in move direction
+  forced_share_low: 0.15         # new positioning: forced share must stay below this
+  open_share_min: 0.5            # new positioning: taker opens share of move-direction volume
+  stop_run_share_min: 0.3        # stop run: stops share of aggressive volume
+  stop_run_min_usd: 100000
+  swing_lookback_buckets: 30     # swing high/low lookback
+  round_number_tol: 0.001        # within 0.1% of a round number
+  min_coverage: 0.3              # below this, label is flagged low-confidence
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+ui:
+  large_open_usd: 250000   # taker opens at or above this get an arrow marker
+  default_hours: 6

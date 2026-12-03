@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HL Flow — why is price moving?</title>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">HL Flow</div>
+      <label class="ctl">Coin <select id="coin"></select></label>
+      <div class="seg" id="tf" role="radiogroup" aria-label="Timeframe"></div>
+      <div class="toggles" aria-label="Markers">
+        <label class="chip" title="Liquidations: circles sized by notional"><input type="checkbox" data-kind="LIQUIDATION" checked /> Liqs</label>
+        <label class="chip" title="Triggered stop-losses: triangles"><input type="checkbox" data-kind="STOP_LOSS" checked /> Stops</label>
+        <label class="chip" title="Triggered take-profits: diamonds"><input type="checkbox" data-kind="TAKE_PROFIT" checked /> TPs</label>
+        <label class="chip" title="Aggressive opens at or above the size threshold: arrows">
+          <input type="checkbox" data-kind="LARGE_OPEN" checked /> Opens ≥
+          <select id="openMin">
+            <option value="100000">$100k</option>
+            <option value="250000" selected>$250k</option>
+            <option value="500000">$500k</option>
+            <option value="1000000">$1M</option>
+          </select>
+        </label>
+      </div>
+      <div class="spacer"></div>
+      <div id="source" class="badge" title=""></div>
+      <button id="theme" class="btn" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+    </header>
+    <main>
+      <section class="charts">
+        <div id="chart"></div>
+        <div id="paneLabels">
+          <div class="paneLabel" id="lblPrice">Price · markers</div>
+          <div class="paneLabel" id="lblFlow">Taker flow per bar · buys above, sells below</div>
+        </div>
+        <div id="tooltip" role="tooltip" hidden></div>
+        <div id="empty" hidden></div>
+      </section>
+      <aside class="side">
+        <h2>Legend</h2>
+        <div class="legend" id="legend"></div>
+        <p class="note" id="coverageNote"></p>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
